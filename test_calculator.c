@@ -34,6 +34,18 @@ void test_add_zeros()
     TEST_ASSERT_EQUAL(5, add(5, 0));
 }
 
+void test_add_overflow() 
+{
+    int result = add(INT_MAX, 1);
+    TEST_ASSERT_TRUE(result < 0);
+}
+
+void test_add_underflow()
+{
+    int result = add(INT_MIN, -1);
+    TEST_ASSERT_TRUE(result > 0);
+}
+
 int main()
 {
     UNITY_BEGIN();
@@ -41,5 +53,7 @@ int main()
     RUN_TEST(test_add_numbers_positive_negative);
     RUN_TEST(test_add_numbers_positive);
     RUN_TEST(test_add_zeros);
+    RUN_TEST(test_add_overflow);
+    RUN_TEST(test_add_underflow);
     return UNITY_END();
 }
